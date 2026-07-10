@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Путеводная звезда</title>
+<style>
+:root{
+ --paper:#F5F0E0;
+ --forest:#2A5040;
+ --sage:#8BAF9F;
+ --gold:#C4922A;
+ --card:#fbfaf4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--paper);
+ color:var(--forest);
+ font-family:Arial, sans-serif;
+ line-height:1.6;
+}
+.wrapper{
+ max-width:600px;
+ margin:auto;
+ padding:35px 20px;
+ text-align:center;
+}
+.star{
+ color:var(--gold);
+ font-size:38px;
+ margin-bottom:10px;
+}
+h1,h2{
+ font-family:Georgia,serif;
+ font-weight:400;
+}
+h1{font-size:42px;margin:0 0 8px}
+.subtitle{font-size:18px;color:#557566}
+.intro{
+ margin:25px 0;
+}
+button{
+ border:0;
+ border-radius:30px;
+ padding:16px 28px;
+ background:var(--forest);
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ transition:.3s;
+}
+button:hover{opacity:.9}
+.card{
+ display:none;
+ margin-top:30px;
+ padding:28px 22px;
+ background:var(--card);
+ border-radius:22px;
+ box-shadow:0 10px 30px rgba(42,80,64,.12);
+ animation:show .8s;
+}
+.card h2{color:var(--gold)}
+.line{
+ height:1px;
+ background:var(--sage);
+ margin:18px 0;
+}
+.small{
+ font-size:13px;
+ color:#667;
+ margin-top:20px;
+}
+.bottom{
+ margin-top:40px;
+ padding:25px;
+ border-top:1px solid var(--sage);
+}
+a{color:var(--forest)}
+@keyframes show{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:none}
+}
+@media(max-width:480px){
+ h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<div class="star">✦</div>
+
+<h1>Путеводная звезда</h1>
+<div class="subtitle">Интуитивная практика выбора минерала</div>
+
+<p class="intro">
+Остановись на минуту.<br>
+Подумай о своём запросе.<br>
+Прислушайся к себе и получи своё послание.
+</p>
+
+<button onclick="getStone()">✨ Получить послание</button>
+
+<div class="card" id="card">
+<h2 id="stone"></h2>
+<p id="text"></p>
+
+<div class="line"></div>
+
+<strong>Что он отражает</strong>
+<p id="meaning"></p>
+
+<div class="line"></div>
+
+<strong>Вопрос для размышления</strong>
+<p id="question"></p>
+
+<div class="line"></div>
+
+<strong>Практика дня</strong>
+<p id="practice"></p>
+
+<div class="line"></div>
+
+<strong>Аффирмация</strong>
+<p id="affirm"></p>
+
+<div class="small">
+Это не предсказание будущего.<br>
+Пусть эта практика станет поводом услышать себя немного лучше.
+</div>
+</div>
+
+<button style="display:none;margin-top:20px" id="again" onclick="getStone()">
+✨ Получить новое послание
+</button>
+
+
+<div class="bottom">
+<h2>🌿 Хочется глубже?</h2>
+<p>
+Если хочется подобрать минералы именно под свой жизненный запрос,
+приглашаю на авторский подбор «Путеводная звезда».
+</p>
+
+<button>Узнать подробнее</button>
+
+<p style="margin-top:25px">
+Больше практик, историй минералов и украшений со смыслом —
+в моём Telegram-канале.
+</p>
+
+<a href="[вставьте ссылку]" target="_blank">
+Перейти в Telegram
+</a>
+
+</div>
+
+</div>
+
+<script>
+const stones=[
+{
+name:"Цитрин",
+text:"Минерал внутреннего света и уверенности.",
+meaning:"Помогает обратить внимание на свои ресурсы, идеи и возможности.",
+question:"Где сейчас мне важно проявить больше смелости?",
+practice:"Запиши три вещи, которыми ты сегодня можешь гордиться.",
+affirm:"Я доверяю себе и своему пути."
+},
+{
+name:"Аметист",
+text:"Камень спокойствия и внутренней гармонии.",
+meaning:"Напоминает замедлиться и услышать свои настоящие желания.",
+question:"Что помогает мне сохранять внутреннее равновесие?",
+practice:"Выдели несколько минут тишины для себя.",
+affirm:"Я выбираю спокойствие и ясность."
+},
+{
+name:"Розовый кварц",
+text:"Символ нежности и заботы о себе.",
+meaning:"Напоминает о важности любви и принятия.",
+question:"Как я могу проявить больше заботы к себе сегодня?",
+practice:"Сделай один маленький приятный шаг для себя.",
+affirm:"Я достойна любви и внимания."
+}
+];
+
+function getStone(){
+ const item=stones[Math.floor(Math.random()*stones.length)];
+ document.getElementById("stone").innerText="💎 "+item.name;
+ document.getElementById("text").innerText=item.text;
+ document.getElementById("meaning").innerText=item.meaning;
+ document.getElementById("question").innerText=item.question;
+ document.getElementById("practice").innerText=item.practice;
+ document.getElementById("affirm").innerText=item.affirm;
+ document.getElementById("card").style.display="block";
+ document.getElementById("again").style.display="inline-block";
+}
+</script>
+
+</body>
+</html>
